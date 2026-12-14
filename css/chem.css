@@ -1,0 +1,58 @@
+/* Хемијски стилови */
+.chem{font-family:'Nunito','Segoe UI',sans-serif;font-weight:900;white-space:nowrap;color:inherit}
+.chem sub,.formula sub,.tbl sub,.bubble sub{font-size:.7em;line-height:0;vertical-align:-.28em}
+.chem sup,.formula sup,.tbl sup,.bubble sup{font-size:.7em;line-height:0;vertical-align:.5em}
+.formula{font-family:'Nunito','Segoe UI',sans-serif;font-style:normal;font-weight:900;font-size:1.2em;color:#14507a;background:#f0faff;border-color:#bfe6fb;line-height:1.7}
+.opt .t,.mi span{font-family:'Nunito',sans-serif}
+.mi{font-family:'Nunito',sans-serif;font-weight:900}
+.ansbox input{font-family:'Nunito',sans-serif;letter-spacing:.5px}
+.preview{font-size:24px;color:var(--blue-d);min-height:36px}
+
+/* табеле */
+.tbl-wrap{overflow-x:auto;margin:8px 0;border-radius:12px;border:2px solid var(--line);-webkit-overflow-scrolling:touch}
+.tbl{border-collapse:collapse;width:100%;font-size:15px}
+.tbl th{background:#f0faff;color:#14507a;font-size:12px;letter-spacing:.6px;text-transform:uppercase;padding:8px 10px;text-align:left;white-space:nowrap}
+.tbl td{padding:8px 10px;border-top:2px solid var(--line);white-space:nowrap}
+.tbl small{color:var(--ink2);font-weight:700}
+.tbl tr:nth-child(even) td{background:#fafcfd}
+.bubble .tbl-wrap{margin:10px -4px}
+
+/* јединице и циљ */
+.gtag{display:inline-block;background:rgba(255,255,255,.28);padding:2px 10px;border-radius:99px;font-size:12px;letter-spacing:.8px;text-transform:uppercase;margin-bottom:4px}
+.goal{border:2px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:0 0 18px;background:#fff}
+.goal-t{font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--ink2);margin-bottom:8px}
+.goal-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.gchip{border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;text-align:center;padding:6px 4px;background:#fff}
+.gchip b{display:block;font-size:26px;color:var(--c);line-height:1.1}
+.gchip small{color:var(--ink2);font-size:11px;font-weight:800}
+.gchip i{display:block;height:6px;border-radius:9px;background:var(--line);margin:4px 8px;overflow:hidden}
+.gchip i u{display:block;height:100%;background:var(--c);border-radius:9px}
+.gchip.ok{background:#d7ffb8;border-color:var(--green)}.gchip.ok small{color:var(--green-d)}
+
+/* коефицијенти */
+.eqrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 4px;padding:18px 6px;font-size:24px;border:2px dashed #cde8ff;border-radius:16px;background:#f9fdff;margin-top:6px}
+.eqt{padding:0 2px}
+.cslot{display:inline-flex;flex-direction:column;align-items:center;border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:#fff;overflow:hidden;min-width:44px}
+.cslot .cb{font-size:13px;padding:2px 10px;color:var(--blue);background:#f4fbff;line-height:1.3}
+.cslot .cb:active{background:#ddf4ff}
+.cslot .cv{font-size:24px;padding:0 6px;line-height:1.2;color:var(--ink)}
+.cslot.right{border-color:var(--green);background:#d7ffb8}.cslot.wrong{border-color:var(--red);background:#ffdfe0;animation:shake .4s}
+@media(max-width:520px){.eqrow{font-size:19px}.cslot{min-width:38px}}
+
+/* тастатура */
+.keypad.num{grid-template-columns:repeat(3,1fr);max-width:340px;margin:0 auto}
+.keypad.chem{grid-template-columns:repeat(10,1fr);gap:5px}
+.keypad.chem .key{padding:11px 0;font-size:17px}
+.key{font-family:'Nunito',sans-serif;font-weight:900}
+.key.el{color:var(--blue-d);background:#f4fbff}
+.key.fn{background:var(--soft);color:var(--ink2);font-size:16px}
+@media(max-width:520px){.keypad.chem{grid-template-columns:repeat(8,1fr);gap:4px}.keypad.chem .key{padding:10px 0;font-size:15px}}
+
+.tip{font-weight:700}
+.logo{font-size:30px}
+.mascot .goggles{pointer-events:none}
+
+.qrow .bubble{min-width:0;overflow-wrap:anywhere}
+.bubble .chem{white-space:normal}
+.bubble small{font-weight:700;color:var(--ink2);display:block;margin-top:6px;font-size:.78em}
+.lbody{overflow-x:hidden}
