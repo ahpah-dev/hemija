@@ -49,9 +49,11 @@
   };
 
   /* ---------- Вежбаоница ---------- */
+  const hasMatch = (id) => { const g = PM.gen[id]; if (g._hm === undefined) g._hm = g.some(e => { const x = PM.inst(e); return !!x && x.type === 'match'; }); return g._hm; };
   const matchOnly = (uid, n = 5) => {
     const ids = uid === 'mix' ? PM.units.map(u => u.id) : [uid]; const es = [];
     ids.forEach(id => PM.gen[id].forEach(e => { if (e._m === undefined) { const x = PM.inst(e); e._m = !!x && x.type === 'match'; } if (e._m) es.push(e); }));
+    if (!es.length) return PM.makeSet(uid, 2, n);
     const out = []; let bag = PM.shuffle(es); while (out.length < n) { if (!bag.length) bag = PM.shuffle(es); out.push(bag.pop()); } return out;
   };
   const examSet = (g, n = 10) => {
@@ -83,7 +85,7 @@
       <button class="pcard" style="--c:#ff4b4b" data-p="mix3"><span class="big">🔥</span><span><b>Изазов</b><small>10 тежих задатака</small></span></button>
       <button class="pcard" style="--c:#1cb0f6" data-p="match" data-u="mix"><span class="big">🔗</span><span><b>Повежи све</b><small>5 табли повезивања</small></span></button></div>`;
     h += `<div class="section-label" style="text-align:left">Задаци повезивања по јединицама</div><div class="grid">`;
-    PM.units.forEach(u => { h += `<button class="pcard" style="--c:${u.color}" data-p="match" data-u="${u.id}"><span class="big">${u.icon}</span><span><b>${u.title}</b><small>Повезивање · најбоље: ${S.best['match' + u.id] || 0}%</small></span></button>`; });
+    PM.units.filter(u => hasMatch(u.id)).forEach(u => { h += `<button class="pcard" style="--c:${u.color}" data-p="match" data-u="${u.id}"><span class="big">${u.icon}</span><span><b>${u.title}</b><small>Повезивање · најбоље: ${S.best['match' + u.id] || 0}%</small></span></button>`; });
     h += `</div><div class="section-label" style="text-align:left">Задаци по јединицама</div><div class="grid">`;
     PM.units.forEach(u => { h += `<button class="pcard" style="--c:${u.color}" data-p="unit" data-u="${u.id}"><span class="big">${u.icon}</span><span><b>${u.n}. ${u.title}</b><small>10 задатака · најбоље: ${S.best['unit' + u.id] || 0}%</small></span></button>`; });
     return h + '</div>';
